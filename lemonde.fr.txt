@@ -1,3 +1,7 @@
+# Browser User-Agents from datacenter IPs get a 402 "trafic identifié comme
+# automatisé" page; the Facebook crawler UA is served the article page.
+http_header(user-agent): facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)
+
 title: //h1[@class='ds-title']
 author: //div[@class="article__header-wrap"]//a[@class="article__author-link"]
 
