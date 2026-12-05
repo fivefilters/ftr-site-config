@@ -1,0 +1,12 @@
+http_header(User-Agent): Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0
+
+body: //article//div[contains(@class, 'tdb_single_content')] | //div[contains(@class, 'tdb_single_featured_image')]
+
+strip_id_or_class: clearfix
+strip: //div[contains(@class, 'tdb-block-inner')]/p[last()]/strong//a/ancestor::p[1]
+
+
+prune: no
+tidy: no
+
+test_url: https://cybersecuritynews.com/chrome-stop-trusting-https-certificates-in-2027/
