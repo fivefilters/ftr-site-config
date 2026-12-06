@@ -1,0 +1,4 @@
+body: //div[@class='post_featured'] | //div[contains(concat(' ', normalize-space(@class), ' '), ' post_body ')]
+
+test_url: https://weeklyosm.eu/de/archives/0854/
+test_contains: Diese Wochennotiz wurde
