@@ -12,6 +12,9 @@ strip: //div[contains(@class,'x-avatar')]
 strip: //a[@aria-label][.//img]
 strip: //a[contains(@href,'/photo/')][not(.//img)]
 
+# strip class as x uses same class-name 'text-primary'
+strip_attr: //div[contains(@class, 'text-primary')]/@class
+
 prune: no
 tidy: no
 
