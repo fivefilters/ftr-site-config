@@ -20,8 +20,10 @@ strip_id_or_class: flex-container
 strip_id_or_class: card__author
 strip_id_or_class: marty-product-card-large
 prune: no
-// remove last div which usually contains "discover" stuff
-strip: //article/div[last()]
+// Target embedded cards without relying on generated classes or their position.
+strip: //div[normalize-space(.)='À découvrir']/ancestor::div[contains(concat(' ',normalize-space(@class),' '),' row-wrapper ')][1]
+strip: //*[@data-event-bloc-type='product_card_small']
+strip: //p[normalize-space(.)='Sponsorisé']/ancestor::div[contains(concat(' ',normalize-space(@class),' '),' grid-default ')][1]
 strip: //section[@id='related-news-discussions']
 
 body: //article[contains(concat(' ',normalize-space(@class),' '),' main-content ')]
@@ -30,3 +32,4 @@ strip_id_or_class: maillage
 test_url: http://www.clubic.com/carte-graphique/carte-graphique-amd/radeon-hd-7770/article-478936-1-radeon-hd-7750-7770.html
 test_url: http://www.clubic.com/mag/diaporama/photo-space-impressionnantes-photos-atterrissage-barge-84782/
 test_url: http://www.clubic.com/application-mobile/actualite-825698-whatsapp-status-attaque-snapchat.html
+test_url: https://www.clubic.com/actualite-643186-google-double-les-tarifs-de-deux-modeles-gemini-4-un-coup-dur-pour-les-developpeurs.html
