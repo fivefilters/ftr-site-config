@@ -1,0 +1,3 @@
+body: //section[contains(concat(' ',normalize-space(@class),' '),' ods-a-lead ')] | //article[contains(concat(' ',normalize-space(@class),' '),' ods-article-body ')]
+
+test_url: https://www.onet.pl/informacje/onetwiadomosci/republikanie-chca-wykorzystac-skandal-z-udzialem-prezesa-nvidii-by-podstawic-noge/s8ljt04,79cfc278
