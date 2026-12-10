@@ -33,9 +33,11 @@ strip_id_or_class: c-related-list
 strip_id_or_class: sr-only
 # strip follow topics and authors
 strip_id_or_class: tly2fw0
-# strip second version of lead text an lead image
-strip_id_or_class: _1o1f7ku8
-strip_id_or_class: _1ymtmqpm
+# strip second version of lead text, lead image and product images: the page has a mobile and a
+# desktop copy of each and hides one with CSS (match duet-- classes; the others are generated and change)
+strip: //div[contains(@class, 'duet--layout--entry-image')]/div/div[img][position() > 1]
+strip: //div[contains(@class, 'duet--article--product-card')]/div/a[img][position() > 1]
+strip: (//div[contains(@class, 'duet--ledes--standard-lede')]//p[contains(@class, 'duet--article--dangerously-set-cms-markup')])[position() > 1]
 # remove query string from images
 replace_string(?quality=90&): " foo="
 #replace_string(?quality=90&): ?quality=90" foo="
