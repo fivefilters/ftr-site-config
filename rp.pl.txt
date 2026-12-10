@@ -1,0 +1,3 @@
+body: //div[contains(concat(' ',normalize-space(@class),' '),' article--lead ')] | //div[contains(concat(' ',normalize-space(@class),' '),' articleBody ')]
+
+test_url: https://www.rp.pl/przestepczosc/art45470871-napisy-slawa-upa-na-pomnikach-w-kilku-miastach

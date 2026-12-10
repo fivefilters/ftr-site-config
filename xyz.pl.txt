@@ -1,0 +1,5 @@
+body: //div[contains(concat(' ',normalize-space(@class),' '),' b-hero__top ')]/p | //div[contains(concat(' ',normalize-space(@class),' '),' l-single__content ')]
+
+strip_id_or_class: c-audionative
+
+test_url: https://xyz.pl/bielik-rusza-po-europe-polski-model-ai-obsluguje-56-jezykow-a-jego-tworcy-szykuja-nowa-wersje/
