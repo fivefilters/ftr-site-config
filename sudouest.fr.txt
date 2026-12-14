@@ -1,0 +1,14 @@
+title: //h1[contains(@class, '_articleTitle')]
+date: //meta[@property='article:published_time']/@content
+
+tidy: no
+
+body: //p[contains(@class, '_articleLead')] | //div[contains(@class, '_premiumGate')]/div
+
+strip: //*[contains(@class, '_pubStackContainer')]
+strip: //*[contains(@class, '_readerNotice')]
+strip: //*[contains(@class, '_articleRelation')]
+strip: //*[contains(@class, '_paywall')]
+strip: //*[contains(@class, '_blurredContent')]
+
+test_url: https://www.sudouest.fr/gironde/metropole-de-bordeaux-ce-que-revele-la-derniere-etude-sur-le-projet-d-extension-du-tramway-vers-gradignan-31877067.php
