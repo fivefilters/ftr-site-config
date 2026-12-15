@@ -1,7 +1,7 @@
 body: //article//div[@class='prose']
 title: //h1
 author: //span[@class='byline-name']
+author: //div[@class='post-meta']//a[@class='byline']
 
 test_url: https://foojay.io/today/mistral-vibe-first-steps/
 test_url: https://foojay.io/today/foojay-podcast-spotify-wrapped-2026/
-
