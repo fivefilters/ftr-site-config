@@ -26,12 +26,15 @@ strip: //div[@class='popular_widget']
 find_string: data-runner-src="
 replace_string: data-src="
 
+# [wallabag] Prevent span/p/* nodes from being rendered narrow, when containing class name 'col'
+strip_attr: //*[contains(concat(' ',normalize-space(@class),' '),' col ')]/@class
+
 # embed YT video
 find_string: data-runner-src="https://www.youtube.com/embed/
 replace_string: src="https://www.youtube.com/embed/
 find_string: data-src="https://www.youtube.com/embed/
 replace_string: src="https://www.youtube.com/embed/
-replace_string( width="100%">):  
+replace_string( width="100%">):  >
 
 prune: no
 
