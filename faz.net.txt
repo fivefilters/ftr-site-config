@@ -1,4 +1,4 @@
-http_header(User-Agent): Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:152.0) Gecko/20100101 Firefox/152.0
+http_header(User-Agent): Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)
 
 tidy: no
 prune: no
@@ -55,6 +55,7 @@ strip: //div[contains(concat(' ',normalize-space(@class),' '),' meta2 ')]
 strip: //footer
 strip: //aside[@data-external-selector='related-articles']
 strip: //button
+strip: //header//h2
 
 # Remove tracking and ads
 strip_image_src: /l.gif?
@@ -153,3 +154,4 @@ test_url: http://www.faz.net/aktuell/feuilleton/kino/video-filmkritiken/video-fi
 test_url: https://www.faz.net/aktuell/feuilleton/debatten/keine-smart-city-in-toronto-google-stadt-ist-abgesagt-16763217.html?GEPC=s5
 test_url: https://www.faz.net/aktuell/wirtschaft/wohnen/christian-voelkers-der-immobilienmakler-der-superreichen-17778869.html
 test_url: https://www.faz.net/aktuell/stil/mode-design/100-geburtstag-von-hildegard-knef-wie-der-fotograf-walter-sanders-sie-portraetierte-200391804.html
+
