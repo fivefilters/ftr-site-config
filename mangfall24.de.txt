@@ -1,4 +1,4 @@
-# Author: HolgerAusB  |  Version: 2026-03-18
+# Author: HolgerAusB  |  Version: 2026-12-26
 #
 # to get a source-feed, try to add 'rssfeed.rdf' to the category-URL e.g.
 #    https://www.example.com/hessen/rssfeed.rdf
@@ -23,6 +23,8 @@ strip_id_or_class: id-AuthorList
 strip_id_or_class: id-Comments
 strip_id_or_class: id-DonaldBreadcrumb
 strip_id_or_class: id-Headline
+strip_id_or_class: id-InteractionBar
+strip_id_or_class: id-InteractionBar-googleFollowButton
 strip_id_or_class: id-js-relatedStory
 strip_id_or_class: id-Mediabox-info-el
 strip_id_or_class: id-Recommendation
@@ -53,6 +55,9 @@ strip_id_or_class: id-TBeepSlot
 
 strip: //a[contains(@href, '/newsletter-anmeldung')]/ancestor::section[1]
 
+# strip literal prefix before time node because of [wallabag]'s span unwrapping
+strip: //time[@datetime] | //time[@datetime]/preceding-sibling::text()
+
 # strip (un)related articles [Fiery Feeds]
 strip_id_or_class: ECR-IN_ARTICLE
 
@@ -61,4 +66,4 @@ strip: //aside[contains(@class,'relatedStories')]
 tidy: no
 prune: no
 
-test_url: https://www.mangfall24.de/bayern/hozkirchen-boff-im-foolskino-91427134.html
+test_url: https://www.mangfall24.de/bayern/landkreis-muehldorf/jettenbach-neue-bahnbruecke-nach-schrottwinkl-freigegeben-94653400.html
