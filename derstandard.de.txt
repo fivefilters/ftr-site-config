@@ -6,7 +6,7 @@
 # choose your feed here:
 # https://about.derstandard.at/newsletter/rss-feeds/
 
-title: //div[@id='content-header']/h1
+title: //meta[@name='title']/@content
 author: //div[@class='article-origins']
 body: //article[@class='story-article'] | //div[@id='A']
 
