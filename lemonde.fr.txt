@@ -54,6 +54,10 @@ strip: //a[contains(@class, 'Header__offer')]
 strip_id_or_class: article__gift-modal
 strip_id_or_class: reuse__content
 
+# Remove series navigation hints
+strip_id_or_class: serie--longform
+strip_id_or_class: serie__recirculation--longform
+
 # Remove the insane "conjugaison.lemonde.fr" links:
 find_string: <a target='_blank' onclick='return false;' class='lien_interne conjug'
 replace_string: <input type='hidden' style='display:none;'
