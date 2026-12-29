@@ -13,6 +13,8 @@ strip_id_or_class: wp-embedded-content
 strip_id_or_class: cb-bookmark-container
 strip_id_or_class: cb-error-report-wrap
 strip_id_or_class: cb-internal-link-card
+strip_id_or_class: cb-topic-box
+strip_id_or_class: post-tags
 
 # remove google preferences box
 strip: //a[contains(@href, 'google.com/preferences/')]
