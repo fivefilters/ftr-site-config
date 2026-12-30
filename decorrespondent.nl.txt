@@ -1,0 +1,13 @@
+title: //meta[@name="title"]/@content
+body: //div[contains(@class, "_body-copy--content")]
+author: //meta[@name="author"]/@content
+date: //meta[@property="article:published_time"]/@content
+
+prune: no
+strip: //button
+strip: //sup[@aria-hidden="true"]
+strip_id_or_class: signup-banner
+
+test_url: https://decorrespondent.nl/17471/hoe-overleef-ik-een-nieuw-e-mailadres/ae22ad1f-1c29-0cab-011a-10032b0fbf13
+test_url: https://decorrespondent.nl/17382/goddank-een-beetje-democratische-hoop-in-trumpiaanse-tijden/bebbee8f-4278-0b41-055f-3de0f0b50f5d
+test_url: https://decorrespondent.nl/17496/wie-het-licht-wil-zien-heeft-het-donker-nodig/84f7ab35-8d53-09ed-25ff-e60884a04d63
