@@ -1,0 +1,20 @@
+# NBC News articles: extract headline, dek (only when article-body content is
+# present), and article body content; scope strips inside article-body so
+# standalone video/gallery pages are unaffected.
+title: //h1[contains(concat(' ', normalize-space(@class), ' '), ' article-hero-headline__htag ')]
+title: //article[contains(concat(' ', normalize-space(@class), ' '), ' article ')]//h1
+body: //article[.//div[@data-testid='article-body']//div[contains(concat(' ', normalize-space(@class), ' '), ' article-body__content ')]]//*[@data-testid='article-dek'] | //div[@data-testid='article-body']//div[contains(concat(' ', normalize-space(@class), ' '), ' article-body__content ')]
+body: //div[@data-testid='article-body']//div[contains(concat(' ', normalize-space(@class), ' '), ' article-body__content ')]
+
+strip: //div[@data-testid='article-body']//*[@data-testid='inline-video']
+strip: //div[@data-testid='article-body']//*[@data-testid='ad__container']
+strip: //div[@data-testid='article-body']//*[@data-testid='subscriber-recirc']
+strip: //div[@data-testid='article-body']//*[@data-testid='most-popular-list']
+strip: //div[@data-testid='article-body']//*[@data-testid='share-actions-container']
+strip: //div[@data-testid='article-body']//div[@id='taboolaReadMoreBelow']
+strip: //div[@data-testid='article-body']//div[contains(concat(' ', normalize-space(@class), ' '), ' article-social-share-bottom ')]
+
+prune: no
+
+test_url: https://www.nbcnews.com/politics/2026-election/not-done-deal-democrats-start-sweat-virginias-redistricting-referendum-rcna263726
+test_url: https://www.nbcnews.com/news/us-news/judge-orders-trump-administration-unfreeze-nearly-22-billion-federal-g-rcna228926

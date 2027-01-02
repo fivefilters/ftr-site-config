@@ -1,9 +1,18 @@
+# Fox News articles: extract full headline and article body with inline images;
+# scope all strips inside article-body so video/section pages are unaffected.
+title: //article[contains(concat(' ', normalize-space(@class), ' '), ' article-wrap ')]//h1[contains(concat(' ', normalize-space(@class), ' '), ' headline ')]
+title: //h1[contains(concat(' ', normalize-space(@class), ' '), ' headline ')]
+body: //div[contains(concat(' ', normalize-space(@class), ' '), ' article-body ')]
+
+strip: //div[contains(concat(' ', normalize-space(@class), ' '), ' article-body ')]//div[contains(concat(' ', normalize-space(@class), ' '), ' featured-video ')]
+strip: //div[contains(concat(' ', normalize-space(@class), ' '), ' article-body ')]//div[contains(concat(' ', normalize-space(@class), ' '), ' video-ct ')]
+strip: //div[contains(concat(' ', normalize-space(@class), ' '), ' article-body ')]//div[contains(concat(' ', normalize-space(@class), ' '), ' beyondwords-wrapper ')]
+strip: //div[contains(concat(' ', normalize-space(@class), ' '), ' article-body ')]//div[contains(concat(' ', normalize-space(@class), ' '), ' ad-container ')]
+strip: //div[contains(concat(' ', normalize-space(@class), ' '), ' article-body ')]//div[contains(concat(' ', normalize-space(@class), ' '), ' article-meta ')]
+strip: //div[contains(concat(' ', normalize-space(@class), ' '), ' article-body ')]/p[count(*)=1 and a[@data-omtr-intcmp] and normalize-space(.)=normalize-space(a/strong)]
+strip: //div[contains(concat(' ', normalize-space(@class), ' '), ' article-body ')]/p[count(*)=1 and a[contains(@href, 'onelink.me')]]
+
 prune: no
 
-author: //meta[@name="dc.publisher"]/@content
-date: //meta[@name="dc.date"]/@content
-strip: //p[contains(@class, 'contributor vcard')]
-replace_string(<ul><li><div class="photo">): <div class="photo">
-strip: //p[a[contains(., 'Click here to read more on this story ')]]
-
-test_url: http://www.foxnews.com/entertainment/2011/05/04/dwayne-johnson-guys-grow-pair-driving-hybrid/
+test_url: https://www.foxnews.com/politics/trump-miami-presidential-library-lawsuit-dismissed
+test_url: https://www.foxnews.com/us/doj-charges-southern-california-healthcare-fraud-defendants
