@@ -1,0 +1,16 @@
+# PBS NewsHour articles: extract headline, lead hero photo, and article body,
+# stripping inline newsletters, duplicate pullquotes, donation appeals, and promo links.
+title: //h1[contains(concat(' ', normalize-space(@class), ' '), ' post__title ')]
+title: //h1[@itemprop='headline']
+body: //article[contains(concat(' ', normalize-space(@class), ' '), ' post__article ')]//div[contains(concat(' ', normalize-space(@class), ' '), ' post__hero ')] | //article[@itemprop='articleBody']
+body: //article[@itemprop='articleBody']
+
+strip: //div[contains(concat(' ', normalize-space(@class), ' '), ' newsletter-inline ')]
+strip: //aside[contains(concat(' ', normalize-space(@class), ' '), ' pullquote ')]
+strip: //article[@itemprop='articleBody']//p[.//a[contains(@href, 'give.newshour.org')]]
+strip: //article[@itemprop='articleBody']//p[starts-with(normalize-space(.), 'READ MORE:') or starts-with(normalize-space(.), 'WATCH LIVE:') or starts-with(normalize-space(.), 'LIVE RESULTS:')]
+
+prune: no
+
+test_url: https://www.pbs.org/newshour/politics/trumps-roaring-economy-meets-a-rough-start-to-2026-with-job-losses-rising-gas-prices-and-uncertainty
+test_url: https://www.pbs.org/newshour/politics/how-trump-and-republicans-lost-the-2026-midterm-elections-according-to-ap-voter-poll
