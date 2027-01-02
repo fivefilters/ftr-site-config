@@ -1,17 +1,18 @@
-# NBC News articles: extract headline, dek, and article body content while
-# stripping inline video promos, ads, subscriber recirculation cards, and share bars.
+# NBC News articles: extract headline, dek (only when article-body content is
+# present), and article body content; scope strips inside article-body so
+# standalone video/gallery pages are unaffected.
 title: //h1[contains(concat(' ', normalize-space(@class), ' '), ' article-hero-headline__htag ')]
-title: //article//h1
-body: //*[@data-testid='article-dek'] | //div[@data-testid='article-body']//div[contains(concat(' ', normalize-space(@class), ' '), ' article-body__content ')]
+title: //article[contains(concat(' ', normalize-space(@class), ' '), ' article ')]//h1
+body: //article[.//div[@data-testid='article-body']//div[contains(concat(' ', normalize-space(@class), ' '), ' article-body__content ')]]//*[@data-testid='article-dek'] | //div[@data-testid='article-body']//div[contains(concat(' ', normalize-space(@class), ' '), ' article-body__content ')]
 body: //div[@data-testid='article-body']//div[contains(concat(' ', normalize-space(@class), ' '), ' article-body__content ')]
 
-strip: //*[@data-testid='inline-video']
-strip: //*[@data-testid='ad__container']
-strip: //*[@data-testid='subscriber-recirc']
-strip: //*[@data-testid='most-popular-list']
-strip: //*[@data-testid='share-actions-container']
-strip: //div[@id='taboolaReadMoreBelow']
-strip: //div[contains(concat(' ', normalize-space(@class), ' '), ' article-social-share-bottom ')]
+strip: //div[@data-testid='article-body']//*[@data-testid='inline-video']
+strip: //div[@data-testid='article-body']//*[@data-testid='ad__container']
+strip: //div[@data-testid='article-body']//*[@data-testid='subscriber-recirc']
+strip: //div[@data-testid='article-body']//*[@data-testid='most-popular-list']
+strip: //div[@data-testid='article-body']//*[@data-testid='share-actions-container']
+strip: //div[@data-testid='article-body']//div[@id='taboolaReadMoreBelow']
+strip: //div[@data-testid='article-body']//div[contains(concat(' ', normalize-space(@class), ' '), ' article-social-share-bottom ')]
 
 prune: no
 

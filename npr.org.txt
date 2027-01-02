@@ -1,25 +1,27 @@
-# NPR articles: extract on-page headline and storytext with images, stripping
-# caption toggle UI chrome, duplicate credits, sponsor slots, and related cards.
+# NPR articles and transcripts: extract on-page headline and storytext (or
+# transcript fallback); scope strips inside #storytext so audio-only pages are
+# unaffected.
 title: //article[contains(concat(' ', normalize-space(@class), ' '), ' story ')]//div[contains(concat(' ', normalize-space(@class), ' '), ' storytitle ')]//h1
 title: //div[contains(@class, 'storytitle')]//h1
 author: //div[@aria-label="Byline"]
 date: //meta[@name="date"]/@content
 body: //div[@id='storytext']
+body: //div[contains(concat(' ', normalize-space(@class), ' '), ' transcript ')]
 
 # GDPR bypass
 http_header(Cookie): trackingChoice=true; choiceVersion=1
 
-strip: //aside[@aria-label='advertisement']
-strip: //aside[contains(concat(' ', normalize-space(@class), ' '), ' ad-wrap ')]
-strip: //aside[contains(concat(' ', normalize-space(@class), ' '), ' mid-story-recommendations ')]
-strip: //div[contains(concat(' ', normalize-space(@class), ' '), ' internallink ')]
-strip: //article[contains(concat(' ', normalize-space(@class), ' '), ' resaudio ')]
-strip: //blockquote[contains(concat(' ', normalize-space(@class), ' '), ' edTag ')][.//a[contains(@href, '/newsletter')]]
+strip: //div[@id='storytext']//aside[@aria-label='advertisement']
+strip: //div[@id='storytext']//aside[contains(concat(' ', normalize-space(@class), ' '), ' ad-wrap ')]
+strip: //div[@id='storytext']//aside[contains(concat(' ', normalize-space(@class), ' '), ' mid-story-recommendations ')]
+strip: //div[@id='storytext']//div[contains(concat(' ', normalize-space(@class), ' '), ' internallink ')]
+strip: //div[@id='storytext']//article[contains(concat(' ', normalize-space(@class), ' '), ' resaudio ')]
+strip: //div[@id='storytext']//blockquote[contains(concat(' ', normalize-space(@class), ' '), ' edTag ')][.//a[contains(@href, '/newsletter')]]
 strip: //div[@id='storytext']/p[.//a[contains(@href, '/newsletter')] and normalize-space(.)=normalize-space(.//a[contains(@href, '/newsletter')])]
-strip: //*[contains(concat(' ', normalize-space(@class), ' '), ' hide-caption ')]
-strip: //*[contains(concat(' ', normalize-space(@class), ' '), ' toggle-caption ')]
-strip: //div[contains(concat(' ', normalize-space(@class), ' '), ' credit-caption ')]/span[contains(concat(' ', normalize-space(@class), ' '), ' credit ')]
-strip: //button
+strip: //div[@id='storytext']//*[contains(concat(' ', normalize-space(@class), ' '), ' hide-caption ')]
+strip: //div[@id='storytext']//*[contains(concat(' ', normalize-space(@class), ' '), ' toggle-caption ')]
+strip: //div[@id='storytext']//div[contains(concat(' ', normalize-space(@class), ' '), ' credit-caption ')]/span[contains(concat(' ', normalize-space(@class), ' '), ' credit ')]
+strip: //div[@id='storytext']//button
 
 prune: no
 

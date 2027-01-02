@@ -1,12 +1,13 @@
-# PBS NewsHour articles: extract headline, lead hero photo, and article body,
-# stripping inline newsletters, duplicate pullquotes, donation appeals, and promo links.
+# PBS NewsHour articles: extract headline, lead hero photo (only when articleBody
+# is present), and article body; scope strips to articleBody so non-NewsHour
+# pbs.org sections (NOVA, Frontline, show pages) fall back cleanly.
 title: //h1[contains(concat(' ', normalize-space(@class), ' '), ' post__title ')]
 title: //h1[@itemprop='headline']
-body: //article[contains(concat(' ', normalize-space(@class), ' '), ' post__article ')]//div[contains(concat(' ', normalize-space(@class), ' '), ' post__hero ')] | //article[@itemprop='articleBody']
+body: //article[contains(concat(' ', normalize-space(@class), ' '), ' post__article ')][.//article[@itemprop='articleBody']]//div[contains(concat(' ', normalize-space(@class), ' '), ' post__hero ')] | //article[@itemprop='articleBody']
 body: //article[@itemprop='articleBody']
 
-strip: //div[contains(concat(' ', normalize-space(@class), ' '), ' newsletter-inline ')]
-strip: //aside[contains(concat(' ', normalize-space(@class), ' '), ' pullquote ')]
+strip: //article[@itemprop='articleBody']//div[contains(concat(' ', normalize-space(@class), ' '), ' newsletter-inline ')]
+strip: //article[@itemprop='articleBody']//aside[contains(concat(' ', normalize-space(@class), ' '), ' pullquote ')]
 strip: //article[@itemprop='articleBody']//p[.//a[contains(@href, 'give.newshour.org')]]
 strip: //article[@itemprop='articleBody']//p[starts-with(normalize-space(.), 'READ MORE:') or starts-with(normalize-space(.), 'WATCH LIVE:') or starts-with(normalize-space(.), 'LIVE RESULTS:')]
 

@@ -1,13 +1,13 @@
-# Fox News articles: extract full headline and article body with inline images,
-# stripping video overlays, audio banners, ads, author bios, and inline promo links.
+# Fox News articles: extract full headline and article body with inline images;
+# scope all strips inside article-body so video/section pages are unaffected.
 title: //article[contains(concat(' ', normalize-space(@class), ' '), ' article-wrap ')]//h1[contains(concat(' ', normalize-space(@class), ' '), ' headline ')]
 title: //h1[contains(concat(' ', normalize-space(@class), ' '), ' headline ')]
 body: //div[contains(concat(' ', normalize-space(@class), ' '), ' article-body ')]
 
-strip: //div[contains(concat(' ', normalize-space(@class), ' '), ' featured-video ')]
-strip: //div[contains(concat(' ', normalize-space(@class), ' '), ' video-ct ')]
-strip: //div[contains(concat(' ', normalize-space(@class), ' '), ' beyondwords-wrapper ')]
-strip: //div[contains(concat(' ', normalize-space(@class), ' '), ' ad-container ')]
+strip: //div[contains(concat(' ', normalize-space(@class), ' '), ' article-body ')]//div[contains(concat(' ', normalize-space(@class), ' '), ' featured-video ')]
+strip: //div[contains(concat(' ', normalize-space(@class), ' '), ' article-body ')]//div[contains(concat(' ', normalize-space(@class), ' '), ' video-ct ')]
+strip: //div[contains(concat(' ', normalize-space(@class), ' '), ' article-body ')]//div[contains(concat(' ', normalize-space(@class), ' '), ' beyondwords-wrapper ')]
+strip: //div[contains(concat(' ', normalize-space(@class), ' '), ' article-body ')]//div[contains(concat(' ', normalize-space(@class), ' '), ' ad-container ')]
 strip: //div[contains(concat(' ', normalize-space(@class), ' '), ' article-body ')]//div[contains(concat(' ', normalize-space(@class), ' '), ' article-meta ')]
 strip: //div[contains(concat(' ', normalize-space(@class), ' '), ' article-body ')]/p[count(*)=1 and a[@data-omtr-intcmp] and normalize-space(.)=normalize-space(a/strong)]
 strip: //div[contains(concat(' ', normalize-space(@class), ' '), ' article-body ')]/p[count(*)=1 and a[contains(@href, 'onelink.me')]]
